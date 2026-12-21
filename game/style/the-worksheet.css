@@ -1,0 +1,41 @@
+/* The strip of years under the wall, one cell to a drop, and the trestle table under that. */
+#years { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--night); padding: 0 1.1%; }
+#years .drop { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin: 3px 2px; padding: 0 6px 0 8px; background: var(--paper); border-top: 7px solid var(--tint); }
+#years .drop.now { background: #fff6dc; box-shadow: 0 0 0 3px var(--gas); }
+#years .year { font: 400 31px/1 "Young Serif", serif; }
+#years .what { font-size: 15px; line-height: 1.05; color: #4a3d2c; overflow: hidden; }
+#years .what b { display: block; color: var(--ink); font-weight: 700; white-space: nowrap; }
+#years .what .ready { color: var(--red); font-weight: 700; }
+#years .pull { display: grid; gap: 2px; }
+#years .pull button { width: 24px; height: 18px; background: var(--ink); color: var(--cream); font-size: 11px; line-height: 18px; }
+#years .pull button:hover { background: var(--red); }
+#years .pull button:disabled { opacity: .2; cursor: default; background: var(--ink); }
+#worksheet { display: grid; grid-template-columns: 440px 1fr 386px; background: linear-gradient(#a57d4d, #8b6539); padding: 9px 14px; gap: 12px; }
+#worksheet section { overflow: hidden; background: var(--paper); padding: 6px 10px; position: relative; box-shadow: 0 2px 0 rgba(0, 0, 0, .35); min-width: 0; }
+#worksheet h3 { font-size: 17px; line-height: 1; margin-bottom: 5px; display: flex; justify-content: space-between; }
+#worksheet h3 small { font: 600 14px/1 "Archivo Narrow", sans-serif; color: var(--faint); }
+.tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.slot { height: 88px; background: var(--paper-2); text-align: center; font-size: 14px; line-height: 1; padding: 0 1px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; position: relative; }
+.slot img { height: 60px; margin-bottom: 1px; }
+.slot.held { background: var(--gas); box-shadow: inset 0 0 0 3px var(--ink); }
+.slot kbd { position: absolute; left: 4px; top: 3px; font: 700 13px "Archivo Narrow"; color: var(--faint); }
+.slot.tool { background: #cfbc90; } .slot.tool:hover { background: var(--red); color: var(--cream); }
+.slot.empty { background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(90, 70, 40, .13) 7px 8px); }
+.ledger { display: grid; gap: 4px; }
+.ledger .line { display: grid; grid-template-columns: 34px 1fr; gap: 7px; align-items: center; }
+.ledger .line img { height: 32px; width: 32px; object-fit: contain; }
+.ledger .track { display: grid; grid-template-columns: repeat(4, 1fr); }
+.ledger .cell { font-size: 14px; line-height: 1; border-top: 5px solid #c9b788; padding: 3px 5px 0 0; color: var(--faint); height: 40px; overflow: hidden; }
+.ledger .cell b { color: var(--ink); }
+.ledger .cell.left { border-color: var(--ink); color: var(--ink); } .ledger .cell.ripe { border-color: var(--red); color: var(--red); font-weight: 700; } .ledger .cell.over { border-top-style: dotted; }
+.ledger .none { color: var(--faint); font-size: 16px; padding-top: 14px; line-height: 1.3; }
+.locks { display: grid; grid-template-columns: 1fr 1.05fr 1.35fr; gap: 6px; }
+.lock { background: var(--paper-2); height: 88px; padding: 6px 7px; font-size: 14.5px; line-height: 1.05; position: relative; }
+.lock b { display: block; font-size: 16px; margin-bottom: 5px; }
+.lock.open { background: #2c6148; color: var(--cream); } .lock.open .bit { background: rgba(255, 255, 255, .16); }
+.lock .bits { display: flex; gap: 3px; }
+.lock .bit { background: var(--paper); min-width: 24px; height: 32px; font: 700 21px/32px "Archivo Narrow", sans-serif; text-align: center; padding: 0 3px; flex: 1; }
+.lock .bit img { width: 21px; height: 21px; vertical-align: middle; display: inline-block; margin-top: -4px; }
+.lock .under { margin-top: 5px; font-size: 14px; }
+#hint { position: absolute; right: 10px; top: 5px; font-size: 14px; color: var(--faint); }
+#hint.ready { background: var(--red); color: var(--cream); padding: 2px 9px 3px; font-weight: 700; top: 3px; }

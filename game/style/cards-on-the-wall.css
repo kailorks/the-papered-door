@@ -1,0 +1,38 @@
+/* Title, the board of keys, the diary, and the cards at the end. All of it is wallpaper sample-book: cream stock, ink, one red. */
+#screen { position: fixed; inset: 0; display: none; }
+#screen.open { display: grid; }
+#screen.title { grid-template-columns: 486px 1fr; }
+.board { background: var(--paper); padding: 32px 38px 22px 46px; display: flex; flex-direction: column; box-shadow: 6px 0 0 rgba(0, 0, 0, .3); clip-path: polygon(0 0, 100% 0, 98.6% 7%, 99.7% 15%, 98% 24%, 99.4% 33%, 98.3% 44%, 100% 52%, 98.4% 63%, 99.6% 74%, 98% 83%, 99.5% 92%, 98.6% 100%, 0 100%); }
+.board h1 { font-size: 72px; line-height: .92; margin-bottom: 14px; }
+.board .lead { font: 400 23px/1.25 "Young Serif", serif; margin-bottom: 14px; }
+.board .small { font-size: 17px; line-height: 1.35; color: #4a3d2c; margin-bottom: 20px; }
+.board nav { display: grid; gap: 7px; justify-items: start; }
+.board nav button { font: 400 24px/1 "Young Serif", serif; padding: 8px 16px 10px; background: var(--ink); color: var(--cream); width: 372px; text-align: left; }
+.board nav button:hover, .board nav button:focus-visible { background: var(--red); }
+.board nav button small { font: 600 15px/1 "Archivo Narrow"; opacity: .8; float: right; margin-top: 6px; }
+.board .foot { margin-top: auto; font-size: 15px; color: var(--faint); line-height: 1.4; } .board .foot b { color: var(--ink); } .board .foot i { font-style: normal; margin: 0 5px; }
+#screen.sheet { place-items: center; background: rgba(12, 8, 6, .72); }
+.sheet > .page { background: var(--paper); width: min(1120px, 94vw); max-height: 94vh; overflow: auto; padding: 26px 34px 28px; }
+.page h2 { font-size: 38px; line-height: 1; margin-bottom: 14px; }
+.page .close { float: right; background: var(--ink); color: var(--cream); padding: 7px 15px; font-size: 17px; } .page .close:hover { background: var(--red); }
+.keys { display: grid; gap: 7px; }
+.keys .floor { display: grid; grid-template-columns: 128px repeat(12, 1fr); gap: 6px; align-items: center; } .keys .floor > span { font: 400 18px "Young Serif", serif; }
+.keys button { background: var(--paper-2); height: 58px; font: 400 21px/1 "Young Serif", serif; } .keys button:hover { background: var(--gas); } .keys button.out { background: #2c6148; color: var(--cream); }
+.dots { display: flex; gap: 4px; justify-content: center; margin-top: 6px; } .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; } .dots i.on { background: var(--gas); border-color: var(--gas); }
+.rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; } .rules div { border-top: 9px solid var(--c); padding-top: 10px; font-size: 18px; line-height: 1.32; } .rules b { display: block; font: 400 23px/1.05 "Young Serif", serif; margin-bottom: 7px; }
+.controls { margin-top: 20px; display: grid; grid-template-columns: repeat(4, auto); gap: 6px 22px; font-size: 17px; justify-content: start; } .controls kbd { font: 700 15px "Archivo Narrow"; background: var(--ink); color: var(--cream); padding: 2px 7px; margin-right: 6px; }
+.notes { columns: 2; column-gap: 34px; font-size: 18px; line-height: 1.35; } .notes p { break-inside: avoid; margin-bottom: 9px; } .notes b { font: 400 19px "Young Serif", serif; color: var(--red); }
+#screen.end { grid-template-columns: 1fr 640px; }
+#screen.end .board { grid-column: 2; padding: 34px 42px 24px 48px; clip-path: polygon(1% 0, 100% 0, 100% 100%, 1.4% 100%, .2% 91%, 1.5% 80%, .4% 70%, 1.6% 58%, .3% 47%, 1.4% 36%, .2% 24%, 1.5% 12%); }
+#screen.end h1 { font-size: 66px; } #screen.end.hung h1 { color: var(--red); }
+.tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 4px 0 16px; } .tally div { background: var(--paper-2); padding: 8px 10px; font-size: 15px; } .tally b { font: 400 30px/1.05 "Young Serif", serif; display: block; }
+.marks3 { display: grid; gap: 4px; font-size: 19px; margin-bottom: 14px; } .marks3 span::before { content: "○"; margin-right: 9px; } .marks3 .on::before { content: "●"; color: var(--red); } .marks3 span:not(.on) { color: var(--faint); }
+.chain { font-size: 16px; line-height: 1.25; margin-bottom: 16px; display: grid; gap: 3px; } .chain div { display: grid; grid-template-columns: 58px 1fr; } .chain b { font: 400 17px "Young Serif", serif; }
+#screen.end nav { grid-auto-flow: column; justify-content: start; } #screen.end nav button { width: auto; font-size: 21px; }
+#closeup { position: absolute; inset: 0; display: none; } #closeup.open { display: block; }
+#closeup .guide { position: absolute; left: 26px; top: 26px; width: 292px; background: var(--paper); padding: 15px 18px 16px; font-size: 18px; line-height: 1.32; } #closeup .guide h2 { font-size: 27px; line-height: 1.02; margin-bottom: 8px; } #closeup .guide kbd { font: 700 15px "Archivo Narrow"; background: var(--ink); color: var(--cream); padding: 1px 6px; }
+#closeup .side { position: absolute; right: 26px; top: 26px; width: 262px; display: grid; gap: 9px; } #closeup .side .card { background: var(--paper); padding: 11px 14px 13px; font-size: 17px; line-height: 1.25; } #closeup .side .card h3 { font-size: 20px; margin-bottom: 7px; }
+#closeup .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; } #closeup .trio span { background: var(--paper-2); font: 700 34px/54px "Archivo Narrow", sans-serif; text-align: center; height: 54px; } #closeup .trio span.now { background: var(--gas); } #closeup .trio img { width: 34px; vertical-align: middle; margin-top: -6px; }
+#closeup .act { background: var(--red); color: var(--cream); font: 400 23px/1 "Young Serif", serif; padding: 13px 16px 15px; } #closeup .act:hover { background: var(--ink); } #closeup .back { background: var(--ink); color: var(--cream); font-size: 18px; padding: 9px; }
+#closeup .big { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; background: var(--ink); color: var(--cream); padding: 8px 20px 11px; font: 700 48px/1 "Archivo Narrow", sans-serif; white-space: nowrap; } #closeup .big small { font: 600 18px "Archivo Narrow"; color: #d9c79a; }
+.papers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; } .papers figure { height: 96px; background-size: cover; position: relative; } .papers figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 4px 9px 0 0; font: 400 20px/1 "Young Serif", serif; }

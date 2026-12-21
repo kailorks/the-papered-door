@@ -1,0 +1,6 @@
+[
+  { "name": "1-four-years-in-one-room.jpg", "query": "?shot=cover" },
+  { "name": "2-three-numbers-on-the-safe.jpg", "query": "?shot=dial" },
+  { "name": "3-count-the-birds-of-1911.jpg", "query": "?shot=birds" },
+  { "name": "4-out-by-the-papered-door.jpg", "query": "?shot=end&room=77" }
+]
