@@ -21,7 +21,7 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 | drag down on a drop, or wheel down | arrow down | tear it: one paper older |
 | drag up on a drop, or wheel up | arrow up | paste it: one paper newer |
 | click a thing | left, right, then Enter | take it, use it, look at it |
-| click your apron | 1 to 4 | hold a thing |
+| click the inventory | 1 to 4 | hold a thing |
 | | N, H, K, M, Esc | notebook, hint, key board, sound, step back |
 
 ## The four rules
@@ -31,7 +31,17 @@ node serve.ts      # then open http://localhost:8080 in desktop Chrome
 3. **Gas needs one year.** The pipe under the cornice carries gas from the meter only through drops that are showing the same year. It glows as far as it has got.
 4. **The birds.** In the 1911 paper every bird faces the window except one in each drop. The door's three wheels stand under three small pictures of things in the room, and that is all the door tells you.
 
-Every room has three locks: a trunk with a keyhole, a safe with a dial that takes its number when you turn back the other way, and the door. A wrong number costs a minute. As the paste sets, you turn up in the wallpaper. A hint is offered only after the room has stalled for forty seconds, and in three steps: where, when, what.
+## Three locks, one chain of clues
+
+1. **The trunk** wants a key.
+2. **The safe** wants three numbers. They have been on the wall all along, in the wrong year. The dial takes a number when you turn back the other way.
+3. **The papered door** wants its missing parts and three wheels set right, and shows only three small pictures. You need to have understood the birds.
+
+The locks are numbered 1, 2 and 3 in the room and along the top, and turn green as they open. Under the wall is the chain of clues: each link shows what you gave, what it gave back, and between which years. Links you have not found are question marks, so you always know how much of the room is left and never what it is.
+
+A wrong number costs a minute. As the paste sets, you turn up in the wallpaper, and then the birds turn their heads. A hint is offered only after the room has stalled for forty seconds, and in three steps: where, when, what.
+
+There are four endings, by how you left or did not. Every wallpaper you strip goes into a sample book of sixteen.
 
 ## Ninety-six rooms, each with a way out
 
@@ -52,8 +62,8 @@ node tools/photograph.mjs                 # retakes the screenshots listed in sh
 | `game/src/house` | dealing a room, the six plans, the search that proves it |
 | `game/src/locks` | the dial, the wheels, and what a wrong number costs |
 | `game/src/paper` | the sixteen wallpapers, printed on canvas |
-| `game/src/look` | the stage, the tearing, and every object, built in code |
-| `game/src/play` | mouse, keyboard, close-ups, hints, what you notice |
+| `game/src/look` | the stage, the light, the tearing, and every object, built in code |
+| `game/src/play` | mouse, keyboard, close-ups, the chain of clues, hints, what you notice |
 | `game/src/screens`, `sound`, `photo` | cards and panels, synthesised sound, the photographs |
 
 Everything drawn, written and heard is made by this code. The only things not made here are [three.js](https://threejs.org) (MIT) and two typefaces, Young Serif and Archivo Narrow (SIL OFL 1.1), all under `game/vendor`.

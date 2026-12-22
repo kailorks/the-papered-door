@@ -37,7 +37,7 @@ export function door(b, { layer, state, room, wheelsAt, lit }) {
   }
   const ox = '#6f1f22', deep = '#4b1416', open = state.opened.door !== undefined, trim = '#2c1a12';
   for (const s of [-1, 1]) b.box(0.13, 2.3, 0.1, trim, s * 0.58, 1.15, 0.05); b.box(1.42, 0.17, 0.13, trim, 0, 2.32, 0.06);
-  if (open) b.flat(1.04, 2.2, '#ffffff', 0, 1.1, 0.014, { map: theLanding(), glow: '#ffffff', glowing: 0.75, shadow: false });
+  if (open) b.flat(1.04, 2.2, '#ffffff', 0, 1.1, 0.014, { map: theLanding(), glow: '#ffffff', glowing: 1.15, shadow: false });
   const leaf = b.inside(-0.51, 0, 0.05); leaf.group.rotation.y = open ? -1.25 : 0;
   leaf.box(1.02, 2.2, 0.06, ox, 0.51, 1.11, 0, { rough: 0.45 }); for (const [x, y, w, h] of [[0.28, 1.92, 0.36, 0.42], [0.74, 1.92, 0.36, 0.42], [0.28, 0.46, 0.36, 0.7], [0.74, 0.46, 0.36, 0.7]]) { leaf.box(w, h, 0.02, deep, x, y, 0.032, { rough: 0.45 }); leaf.box(w - 0.09, h - 0.09, 0.025, ox, x, y, 0.04, { rough: 0.45 }); }
   leaf.box(0.94, 0.62, 0.03, '#d6a94e', 0.51, 1.27, 0.045, { metal: 0.45, rough: 0.35, soft: 0.02 }); leaf.flat(0.9, 0.28, '#ffffff', 0.51, 1.4, 0.0625, { map: plate(room.wheels), shadow: false, rough: 0.5 });
@@ -46,5 +46,6 @@ export function door(b, { layer, state, room, wheelsAt, lit }) {
   if (has('spindle') || (has('knob') && !room.doorNeeds.includes('spindle'))) leaf.box(0.022, 0.022, 0.12, '#9aa0a3', 0.92, 0.88, 0.1, { metal: 0.7 }); if (has('knob')) leaf.ball(0.062, '#f7f3e8', 0.92, 0.88, 0.15, { rough: 0.15 });
   b.pipe([[0.0, 2.8, 0.06], [0.0, 2.66, 0.12], [0.0, 2.58, 0.2]], 0.014, '#b98d45', { metal: 0.6 }); b.turned([[0.03, 0], [0.09, 0.06], [0.1, 0.15], [0.05, 0.2]], '#f3ead6', 0, 2.42, 0.22, { clear: lit ? 0.6 : 0.4, both: true, rough: 0.1, shadow: false });
   if (lit) { b.ball(0.045, '#fff3cf', 0, 2.51, 0.22, { glow: '#ffc65c', glowing: 3.2, shadow: false }); b.group.userData.flame = [0, 2.4, 0.75]; }
+  if (open) b.group.userData.flame = [0.1, 1.3, 0.7, '#ffcf7a', 9];
   Object.assign(b.group.userData, { wheels, leaf: leaf.group });
 }

@@ -13,7 +13,7 @@ export const GROUNDS = {
   magpie: { ground: '#2b5a55', leaf: '#4e867a', dark: '#14322f', bird: '#f4ead0', wing: '#16302e', beak: '#d8482f' },
 };
 
-export function bird(c, kind, ink, x, y, size, facing) {
+export function bird(c, kind, ink, x, y, size, facing, watching = false) {
   const s = SPECIES[kind];
   c.save();
   c.translate(x, y);
@@ -31,8 +31,9 @@ export function bird(c, kind, ink, x, y, size, facing) {
   c.beginPath(); c.moveTo(hx + s.head * 0.6, hy - 6); c.lineTo(hx + s.head + (s.neck ? 26 : 17), hy + 1); c.lineTo(hx + s.head * 0.6, hy + 7); c.closePath(); c.stroke(); c.fill();
   c.fillStyle = s.pied ? ink.wing : ink.bird;
   c.beginPath(); c.arc(hx, hy, s.head, 0, 7); c.stroke(); c.fill();
-  c.fillStyle = s.pied ? ink.bird : ink.dark;
-  c.beginPath(); c.arc(hx + 4, hy - 2, 3, 0, 7); c.fill();
+  if (watching) { // its head has come round, and both eyes are on you
+    for (const dx of [-7, 8]) { c.fillStyle = '#fffbe6'; c.beginPath(); c.arc(hx + dx, hy - 2, 8.6, 0, 7); c.fill(); c.fillStyle = '#120a08'; c.beginPath(); c.arc(hx + dx, hy - 2, 3.9, 0, 7); c.fill(); }
+  } else { c.fillStyle = s.pied ? ink.bird : ink.dark; c.beginPath(); c.arc(hx + 4, hy - 2, 3, 0, 7); c.fill(); }
   c.fillStyle = ink.wing;
   c.beginPath(); c.moveTo(10, -8); c.quadraticCurveTo(-8 * s.wing, -26 * s.wing, -30 * s.wing, -14 * s.wing); c.quadraticCurveTo(-18, 8, 6, 6); c.closePath(); c.lineWidth = 3; c.stroke(); c.fill();
   c.restore();

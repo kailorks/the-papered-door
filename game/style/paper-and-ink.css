@@ -1,35 +1,40 @@
 @font-face { font-family: "Young Serif"; src: url(../vendor/fonts/young-serif-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: "Archivo Narrow"; font-weight: 600; src: url(../vendor/fonts/archivo-narrow-latin-600-normal.woff2) format("woff2"); }
 @font-face { font-family: "Archivo Narrow"; font-weight: 700; src: url(../vendor/fonts/archivo-narrow-latin-700-normal.woff2) format("woff2"); }
-:root { --ink: #1d1612; --paper: #efe4c8; --paper-2: #e2d3ae; --faint: #6f6048; --red: #b8301c; --night: #14100e; --cream: #f6ecd2; --gas: #ffc35a; }
+:root { --ink: #1d1612; --paper: #efe4c8; --paper-2: #e2d3ae; --faint: #6f6048; --red: #b8301c; --night: #14100e; --cream: #f6ecd2; --gas: #ffc35a; --slate: #2b221b; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--night); color: var(--ink); font: 600 16px/1.25 "Archivo Narrow", sans-serif; user-select: none; font-variant-numeric: lining-nums; }
-body { display: grid; grid-template-rows: 62px minmax(0, 1fr) 54px 138px 24px; }
+body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 78px minmax(0, 1fr) 58px 144px 27px; }
+body.near { grid-template-rows: 78px minmax(0, 1fr) 0 0 0; } body.ended { grid-template-rows: 0 minmax(0, 1fr) 0 0 0; }
+body:is(.near, .ended) :is(#years, #worksheet, #counts), body.ended #top { visibility: hidden; overflow: hidden; padding: 0; }
 h1, h2, h3, .serif { font-family: "Young Serif", serif; font-weight: 400; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 button:focus-visible, .slot:focus-visible { outline: 3px solid var(--gas); outline-offset: 2px; }
 #stage { position: relative; overflow: hidden; }
 #room { width: 100%; height: 100%; display: block; cursor: grab; }
 #room.on { cursor: pointer; }
-#shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(6, 5, 4, .6) 100%); }
-#top { display: grid; grid-template-columns: 250px 1fr 250px; align-items: center; padding: 0 18px; background: var(--night); color: var(--cream); }
-#top .where b { font: 400 25px/1 "Young Serif", serif; display: block; }
-#top .where span, #top .clock span { font-size: 15px; color: #c9b88f; }
-#top .motto { text-align: center; font: 400 30px/1.05 "Young Serif", serif; }
-#top .motto em { font-style: normal; color: var(--gas); }
-#top .clock { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; text-align: right; align-items: center; }
-#top .clock b { font: 400 27px/1 "Young Serif", serif; display: block; font-variant-numeric: tabular-nums; }
-#top .clock.late b { color: #ff7a55; }
-#top .clock svg { grid-row: 1 / 3; grid-column: 2; height: 50px; }
-#counts { background: var(--night); color: #cdbb90; text-align: center; font-size: 15px; line-height: 22px; letter-spacing: .01em; }
+#top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 0 16px; background: var(--night); color: var(--cream); }
+#top .motto { font: 400 26.5px/1.15 "Young Serif", serif; white-space: nowrap; } #top .motto em { font-style: normal; color: var(--gas); }
+#top .after { overflow: hidden; text-overflow: ellipsis; font-size: 18px; line-height: 1.2; color: #e2d3ae; white-space: nowrap; margin-top: 3px; } #top .after b { background: var(--cream); color: var(--ink); padding: 0 7px; margin-right: 9px; }
+#top .locks { display: flex; gap: 6px; }
+#top .lock { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; background: #7a2420; padding: 5px 8px 6px 7px; height: 62px; }
+#top .lock.open { background: #2c6a4e; }
+#top .lock em { grid-row: 1 / 3; font: 700 24px/32px "Archivo Narrow"; width: 32px; height: 32px; border-radius: 50%; background: var(--cream); color: #7a2420; text-align: center; } #top .lock.open em { color: #2c6a4e; } #top .padlock { height: 17px; vertical-align: -2px; margin-left: 4px; } #top .lock b { font-size: 17px; line-height: 1; white-space: nowrap; } #top .wants { font-size: 17px; line-height: 27px; white-space: nowrap; color: #f3dcb0; }
+#top .bits { display: flex; gap: 3px; } #top .bits i { font: 700 20px/27px "Archivo Narrow", sans-serif; font-style: normal; background: rgba(15, 9, 6, .5); min-width: 29px; height: 27px; text-align: center; flex: 1; } #top .bits img { height: 21px; vertical-align: -4px; }
+#top .clock { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; text-align: right; align-items: center; }
+#top .clock b { font: 700 42px/.95 "Archivo Narrow", sans-serif; font-variant-numeric: tabular-nums; } #top .clock span { font-size: 16px; line-height: 1.1; color: #e2d3ae; white-space: nowrap; }
+#top .clock.late b { color: #ff6a45; } #top .clock svg { grid-row: 1 / 3; grid-column: 2; height: 62px; }
+#counts { background: var(--night); color: #cdbb90; text-align: center; font-size: 18px; line-height: 23px; }
 #counts b { color: var(--cream); font-weight: 700; }
 #counts i { font-style: normal; opacity: .5; margin: 0 9px; }
-#thought { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 8px); max-width: 860px; background: var(--ink); color: var(--cream); font-size: 19px; padding: 7px 16px 8px; opacity: 0; transition: opacity .18s, transform .18s; pointer-events: none; text-align: center; }
+#thought { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 8px); max-width: 860px; background: var(--ink); color: var(--cream); font-size: 22px; padding: 8px 18px 10px; opacity: 0; transition: opacity .18s, transform .18s; pointer-events: none; text-align: center; }
 #thought.on { opacity: 1; transform: translate(-50%, 0); }
 #thought.good { background: #1f5a3f; }
 #thought.bad { background: var(--red); }
+#locktags { position: absolute; inset: 0; pointer-events: none; } #locktags i { position: absolute; transform: translate(-50%, -50%) rotate(-6deg); width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: var(--cream); box-shadow: 0 0 0 3px var(--cream), 0 3px 5px 2px rgba(0, 0, 0, .5); font: 700 25px/33px "Archivo Narrow", sans-serif; text-align: center; } #locktags i.open { background: #2c6a4e; }
+#locktags b { position: absolute; transform: translate(-50%, -50%) rotate(-1.5deg); background: var(--cream); color: var(--ink); font: 700 18px/1 "Archivo Narrow", sans-serif; padding: 5px 9px 6px; white-space: nowrap; box-shadow: 0 3px 5px 1px rgba(0, 0, 0, .5); }
 #tags { position: absolute; inset: 0; pointer-events: none; }
-#tags .tag { position: absolute; transform: translate(-50%, -100%); background: var(--cream); color: var(--ink); font-weight: 700; font-size: 17px; line-height: 1; padding: 6px 10px 7px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+#tags .tag { position: absolute; transform: translate(-50%, -100%); background: var(--cream); color: var(--ink); font-weight: 700; font-size: 20px; line-height: 1; padding: 7px 12px 8px; white-space: nowrap; box-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
 #tags .tag::after { content: ""; position: absolute; left: 50%; bottom: -7px; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--cream); border-bottom: 0; }
 #tags .tag.do { background: var(--gas); } #tags .tag.do::after { border-top-color: var(--gas); }
 #tags .ring { position: absolute; border: 4px solid var(--red); border-radius: 50%; transform: translate(-50%, -50%); }

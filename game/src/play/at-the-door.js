@@ -23,8 +23,8 @@ export class AtTheDoor {
   draw() {
     const { room, birds } = this.game.session, at = this.game.wheelsAt;
     this.el.className = 'open';
-    this.el.innerHTML = `<div class="guide"><h2>The papered door</h2>Three wheels, each under a picture of something in this room. In 1911 one bird above that thing faces the wrong way. Count down from the ceiling.<br><br><kbd>←</kbd> <kbd>→</kbd> wheel, <kbd>↑</kbd> <kbd>↓</kbd> turn</div>
-      <div class="side"><div class="card"><h3>Birds you have counted</h3><div class="trio">${room.wheels.map((w) => `<span>${birds[w.drop] ?? `<img src="${pictureUrl(w.fixture)}" alt="">`}</span>`).join('')}</div></div><button class="act">${this.missing.length ? 'No knob to turn' : 'Turn the knob'}</button><button class="back">Step back (Esc)</button></div>
+    this.el.innerHTML = `<div class="guide"><h2>Lock 3 of 3</h2>Three pictures of things in this room. In 1911 one bird over each faces the wrong way. How far down?<br><br><kbd>←</kbd> <kbd>→</kbd> wheel, <kbd>↑</kbd> <kbd>↓</kbd> turn</div>
+      <div class="side"><div class="card"><h3>Birds you have counted</h3><div class="trio tall">${room.wheels.map((w) => `<span><img src="${pictureUrl(w.fixture)}" alt="">${birds[w.drop] ?? '?'}</span>`).join('')}</div></div><button class="act">${this.missing.length ? 'No knob to turn' : 'Turn the knob'}</button><button class="back">Step back (Esc)</button></div>
       <div class="big">${at.map((n, i) => `<button data-w="${i}" data-by="-1">‹</button><span style="color:${i === this.which ? '#ffc35a' : 'inherit'}">${n}</span><button data-w="${i}" data-by="1">›</button>`).join('<small>&nbsp;</small>')}</div>`;
     this.el.querySelector('.act').onclick = () => this.tryIt(); this.el.querySelector('.back').onclick = () => this.game.stepBack();
     for (const b of this.el.querySelectorAll('[data-w]')) b.onclick = () => this.turn(+b.dataset.w, +b.dataset.by);

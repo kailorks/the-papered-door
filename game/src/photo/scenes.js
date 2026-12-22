@@ -2,6 +2,8 @@
 import { playUntil, showYears } from './four-moments.js';
 import { whatCanBeDoneHere } from '../rules/what-can-be-done-here.js';
 import { TURNING } from '../play/story-of-the-house.js';
+import { dealARoom } from '../house/deal-a-room.js';
+import { keepPapers } from '../screens/what-is-kept.js';
 import { showTag } from '../play/going-up-close.js';
 
 const settle = (game) => { game.stage.settle(game.session.state, game.dress()); game.stage.hang(game.session.room, game.session.state, game.dress()); game.refresh(); game.stage.draw(0); };
@@ -44,6 +46,6 @@ export const SCENES = {
   title(game) { game.open(5); showYears(game, [0, 1, 2, 3, 0, 1]); settle(game); game.title(); },
   keys(game) { game.open(5); settle(game); game.keys(); },
   rules(game) { game.open(5); settle(game); game.title(); document.querySelector('[data-go=rules]').click(); },
-  end(game, q) { game.open(asked(q, 'room', 40)); playUntil(game, () => false); game.session.elapsed = 803; settle(game); game.finish(0); return new Promise((ok) => setTimeout(ok, 60)); },
+  end(game, q) { game.open(asked(q, 'room', 40)); playUntil(game, () => false); const { wheels } = game.session.room; count(game, wheels.map((w) => w.drop)); game.wheelsAt = wheels.map((w) => w.row); game.session.elapsed = 803; for (const i of [0, 5, 14, 33, 50, 61]) keepPapers(dealARoom(i).papers); settle(game); game.finish(0); return new Promise((ok) => setTimeout(ok, 60)); },
   hung(game, q) { game.open(asked(q, 'room', 40)); showYears(game, [3, 2, 3, 3, 1, 2]); game.session.elapsed = 9999; game.session.over = 'hung'; settle(game); game.finish(0); return new Promise((ok) => setTimeout(ok, 60)); },
 };

@@ -9,9 +9,11 @@ import { chalkRoundTheBird } from './chalk-round-the-bird.js';
 import { hold } from './things-you-hold.js';
 import { BUILDERS } from './fixtures/what-each-is-built-by.js';
 import { middleOf, faceOfWall } from './where-things-are.js';
+import { printADrop } from '../paper/print-a-drop.js';
 import { isSlowWork, howFar } from '../rules/slow-works.js';
 import { litRun, hasGas } from '../rules/gas-needs-one-year.js';
 
+const THEY_NOTICE = 0.75; // how much of you is paper before the birds look round
 export const LYING_AT = [0.42, 0.012, 1.12]; // where a loose thing lies, from the middle of its drop
 
 export class Slice {
@@ -19,12 +21,19 @@ export class Slice {
     Object.assign(this, { room, drop, layer, uniforms: yearUniforms(drop, layer), group: new THREE.Group(), marks: {} });
     this.bench = carpenter(this.uniforms);
     this.shell = new THREE.Group(); this.group.add(this.shell);
-    this.paper = oneDropOfTheRoom(this.bench(this.shell), room, drop, layer).paper;
+    Object.assign(this, oneDropOfTheRoom(this.bench(this.shell), room, drop, layer));
     this.looksLike = '';
   }
 
+  /** Late on, and when you leave, every bird in the 1911 paper has turned its head. The one the wrong way round still is. */
+  birdsWatch(now) {
+    if (this.layer !== 0 || now === !!this.watching) return;
+    this.watching = now; this.sheet.material.map = now ? (this.stare ??= printADrop(this.room, this.drop, 0, true)) : this.paper;
+  }
+
   /** Rebuilds what changed. Returns true when something did. */
-  show(state, { wheelsAt = [1, 1, 1], pattern = 0, birds = {} } = {}) {
+  show(state, { wheelsAt = [1, 1, 1], pattern = 0, birds = {}, out = false } = {}) {
+    this.birdsWatch(pattern >= THEY_NOTICE || out);
     const { room, drop, layer } = this, fixture = room.bays[drop];
     const far = isSlowWork(fixture) ? howFar(state, fixture, layer) : '';
     const run = litRun(room, state.shows), lit = state.shows[drop] === layer && run.includes(drop);

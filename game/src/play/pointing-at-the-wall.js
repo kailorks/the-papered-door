@@ -8,11 +8,11 @@ const ray = new THREE.Raycaster(), PULL = 46; // pixels of pull that count as me
 export class PointingAtTheWall {
   constructor(canvas, game) {
     Object.assign(this, { canvas, game, held: null });
-    canvas.addEventListener('pointerdown', (e) => { if (!game.playing) return; canvas.setPointerCapture(e.pointerId); this.held = { ...this.under(e), x: e.clientX, y: e.clientY, pulled: false }; });
+    canvas.addEventListener('pointerdown', (e) => { if (!game.playing || game.stage.gliding()) return; canvas.setPointerCapture(e.pointerId); this.held = { ...this.under(e), x: e.clientX, y: e.clientY, pulled: false }; });
     canvas.addEventListener('pointermove', (e) => this.move(e));
     canvas.addEventListener('pointerup', () => { const h = this.held; this.held = null; if (h && !h.pulled && game.playing) game.touch(h); });
     canvas.addEventListener('pointerleave', () => !this.held && game.pointAt(null));
-    canvas.addEventListener('wheel', (e) => { if (!game.playing || this.resting) return; e.preventDefault(); this.resting = setTimeout(() => (this.resting = 0), 420); const u = this.under(e); if (u.drop !== null) game.pull(u.drop, e.deltaY > 0 ? 'tear' : 'paste'); }, { passive: false });
+    canvas.addEventListener('wheel', (e) => { if (!game.playing || this.resting || game.stage.gliding()) return; e.preventDefault(); this.resting = setTimeout(() => (this.resting = 0), 420); const u = this.under(e); if (u.drop !== null) game.pull(u.drop, e.deltaY > 0 ? 'tear' : 'paste'); }, { passive: false });
   }
 
   move(e) {

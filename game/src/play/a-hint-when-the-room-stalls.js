@@ -23,7 +23,7 @@ export function hintFor(session, tier = session.hintsNow) {
   const { room } = session, { act, drop, thing, needs } = step.deed, year = YEARS[step.needs.find(([d]) => d === drop)[1]], what = theThing(room, drop), k = Math.min(2, tier);
   return {
     take: () => [`Something is lying about in front of ${what}, in another year.`, `Tear or paste the paper at ${what} until it says ${year}.`, `Take the ${nameOf(thing).toLowerCase()} from the floor by ${what} in ${year}.`],
-    leave: () => [`One thing in your apron wants years, not strength.`, `It belongs at ${what}. Leave it early enough that later papers can show what became of it.`, `Set ${what} to ${year}, leave the ${nameOf(needs).toLowerCase()} there, then paste the paper back up.`],
+    leave: () => [`One thing in your inventory wants years, not strength.`, `It belongs at ${what}. Leave it early enough that later papers can show what became of it.`, `Set ${what} to ${year}, leave the ${nameOf(needs).toLowerCase()} there, then paste the paper back up.`],
     collect: () => [`Time has finished with something you left.`, `Paste the paper at ${what} forward and watch what the years did.`, `Take what is there at ${what} in ${year}. Any later and it has been cleared away.`],
     read: () => [`Something you left has a number to tell you.`, `Paste the paper forward at ${what}.`, `Read ${what} in ${year}: three numbers, in the order they stand.`],
     unlock: () => ['You have a key. The trunk has a keyhole.', 'In 1987 the trunk is one lump of rust.', `Use the key on the trunk in ${year}.`],

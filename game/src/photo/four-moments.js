@@ -19,5 +19,6 @@ export async function setUp(game, name, q) {
   await SCENES[name](game, q);
   game.stage.eye.from.copy(game.stage.goal.from); game.stage.eye.at.copy(game.stage.goal.at);
   for (let i = 0; i < 4; i++) game.stage.draw(0);
+  game.numbers.stick();
   document.body.dataset.ready = 'yes';
 }

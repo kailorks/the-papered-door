@@ -12,8 +12,9 @@ const drag = async (x, y, dy) => { await b.point('mousePressed', x, y); await b.
 const click = async (x, y) => { await b.point('mouseMoved', x, y); await b.point('mousePressed', x, y); await b.point('mouseReleased', x, y); };
 const press = (sel) => b.ask(`(() => { const r = document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; })()`).then((at) => at && click(...at));
 /** The middle of what we want to click, found the way the game itself finds it (the view sways a little with the mouse, so never the edge). */
-const pixelOf = (drop, want) => b.ask(`(() => { const box = document.getElementById('room').getBoundingClientRect(), all = []; for (let y = 90; y < 580; y += 14) for (let x = ${drop} * 206 + 24; x < ${drop} * 206 + 226; x += 13) { const u = game.pointing.under({ clientX: x, clientY: y }); if (u.drop === ${drop} && (${want})(u)) all.push([x, y]); } if (!all.length) return null; const mx = all.reduce((s, p) => s + p[0], 0) / all.length, my = all.reduce((s, p) => s + p[1], 0) / all.length; return all.sort((p, q) => Math.hypot(p[0] - mx, p[1] - my) - Math.hypot(q[0] - mx, q[1] - my))[0]; })()`);
+const pixelOf = (drop, want) => b.ask(`(() => { const box = document.getElementById('room').getBoundingClientRect(), all = []; for (let y = 92; y < 564; y += 14) for (let x = ${drop} * 206 + 24; x < ${drop} * 206 + 226; x += 13) { const u = game.pointing.under({ clientX: x, clientY: y }); if (u.drop === ${drop} && (${want})(u)) all.push([x, y]); } if (!all.length) return null; const mx = all.reduce((s, p) => s + p[0], 0) / all.length, my = all.reduce((s, p) => s + p[1], 0) / all.length; return all.sort((p, q) => Math.hypot(p[0] - mx, p[1] - my) - Math.hypot(q[0] - mx, q[1] - my))[0]; })()`);
 const still = () => b.waitFor('game.tearingNow.size === 0', 5);
+const back = () => b.waitFor('game.stage.goal === game.stage.home && !game.stage.gliding()', 8); // the camera is home from a close look
 
 async function playRoom(i) {
   const room = dealARoom(i), way = shortestWayOut(room, walkIn()), name = `room ${room.number}`;
@@ -30,12 +31,12 @@ async function playRoom(i) {
     const at = await pixelOf(drop, act === 'take' ? '(u) => u.offer?.on === "lying"' : '(u) => u.offer && u.offer.on !== "lying"');
     if (!at) { check(`${name}: ${act} at drop ${drop + 1} can be reached`, false); return; }
     await click(...at);
-    if (act === 'read') { await pause(500); await b.press('Escape', 'Escape'); await pause(500); }
+    if (act === 'read') { await pause(500); await b.press('Escape', 'Escape'); await back(); await pause(400); }
     if (act === 'dial') {
       await b.waitFor('game.near');
       let turned = 0;
       for (const [k, n] of room.code.entries()) { const way = k % 2 ? -1 : 1, from = ((turned % 40) + 40) % 40; let by = way > 0 ? (n - from + 40) % 40 : (from - n + 40) % 40; if (!by) by = 40; turned += way * by; for (let s = 0; s < by; s++) await b.press(way > 0 ? 'ArrowRight' : 'ArrowLeft', way > 0 ? 'ArrowRight' : 'ArrowLeft'); }
-      await b.press('Enter', 'Enter'); await b.waitFor('!game.near', 4); await pause(700);
+      await b.press('Enter', 'Enter'); await b.waitFor('!game.near', 6); await back(); await pause(400);
     }
     if (act === 'wheels') { await b.waitFor('game.near'); for (const w of room.wheels) { for (let s = 1; s < w.row; s++) await b.press('ArrowUp', 'ArrowUp'); await b.press('ArrowRight', 'ArrowRight'); } await b.press('Enter', 'Enter'); }
   }

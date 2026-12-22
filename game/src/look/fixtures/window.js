@@ -26,6 +26,7 @@ export function window_(b, { layer, far, code }) {
   b.flat(w, h, '#ffffff', 0, y, 0.01, { map: view(layer), glow: '#ffffff', glowing: layer === 3 ? 0 : 0.55, shadow: false, rough: 1 });
   for (const s of [-1, 1]) { b.box(0.07, h + 0.1, 0.09, trim, s * (w / 2 + 0.02), y, 0.05); b.box(w + 0.1, 0.07, 0.09, trim, 0, y + s * (h / 2 + 0.01), 0.05); } b.box(w, 0.045, 0.06, trim, 0, y + 0.02, 0.05); b.box(0.03, h, 0.05, trim, 0, y, 0.045); b.box(w + 0.26, 0.05, 0.24, trim, 0, y - h / 2 - 0.05, 0.12);
   if (layer < 3) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) b.rod(0.035, 0.05, h + 0.1, CLOTH[layer], s * (w / 2 + 0.05 + i * 0.045), y - 0.02, 0.13 + (i % 2) * 0.03, { rough: 1, sides: 10 });
+  if (layer < 3) b.group.userData.flame = [0, y, 0.25, ['#ffe2a0', '#ffb27a', '#e4f0ff'][layer], 2.6];
   if (far !== 'untouched') b.flat(0.52, 0.38, '#ffffff', 0, y - h / 2 + 0.17, 0.2, { map: bill(code, far !== 'begun'), turn: [-0.2, 0, 0], both: true, glow: far === 'begun' ? '#000000' : '#ffffff', glowing: far === 'begun' ? 0 : 0.18 });
   b.box(0.8, 0.4, 0.34, ['#5b3422', '#8d5b45', '#c9662c', '#7f786c'][layer], 0, 0.22, 0.36, { soft: 0.05 }); b.box(0.78, 0.09, 0.36, CLOTH[layer], 0, 0.45, 0.37, { soft: 0.04, rough: 1 });
 }

@@ -3,7 +3,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { leftOf, DROP_WIDE } from './where-things-are.js';
 
-const AIR = [new THREE.Color(0.86, 1.02, 0.84), new THREE.Color(1.1, 0.9, 0.8), new THREE.Color(1.2, 0.97, 0.66), new THREE.Color(0.72, 0.84, 1.0)];
+const AIR = [new THREE.Color(0.8, 1.04, 0.86), new THREE.Color(1.1, 0.9, 0.8), new THREE.Color(1.2, 0.97, 0.66), new THREE.Color(0.6, 0.78, 1.04)];
 
 export function yearUniforms(drop, layer) {
   return {

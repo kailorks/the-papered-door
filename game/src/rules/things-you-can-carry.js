@@ -1,4 +1,4 @@
-// Everything that fits in your apron: what it is called, and what you think when you hold it.
+// Everything that fits in your pockets: what it is called, and what you think when you hold it.
 export const THINGS = {
   moths: { name: 'Box of moths', say: 'A matchbox that ticks. Clothes moths, alive and hungry.' },
   acorn: { name: 'Acorn', say: 'Green and heavy. It wants earth and a few decades.' },

@@ -14,6 +14,7 @@ export function hearth(b, { layer, far, gives }) {
   if (layer === 1) { b.box(0.5, 0.46, 0.16, '#6b4a3a', -0.1, 0.27, 0.16); for (let i = 0; i < 4; i++) b.box(0.08, 0.3, 0.03, '#f1d7b0', -0.265 + i * 0.11, 0.28, 0.25, { glow: '#ff8a3a', glowing: 0.7 }); }
   if (layer === 2) { b.box(0.7, 0.75, 0.03, '#c9a469', -0.1, 0.38, 0.13); b.box(0.52, 0.3, 0.14, '#b9b7ad', -0.1, 0.2, 0.26, { metal: 0.5 }); for (const y of [0.16, 0.24]) b.rod(0.014, 0.014, 0.44, '#ff7a30', -0.1, y, 0.34, { turn: [0, 0, Math.PI / 2], glow: '#ff5516', glowing: 2 }); }
   if (layer === 3) { b.box(0.72, 0.76, 0.03, '#9a978e', -0.1, 0.38, 0.15); b.box(0.2, 0.1, 0.02, '#6f6d66', -0.1, 0.5, 0.17); }
+  if (layer < 3) b.group.userData.flame = [-0.1, 0.3, 0.2, ['#ff6a22', '#ff8a3a', '#ff5a20'][layer], [5, 2.6, 3][layer]];
   const clockLike = [['#b98d45', 0.09], ['#7c2630', 0.07], ['#d6672b', 0.08], ['#8d9296', 0.06]][layer]; b.rod(clockLike[1] * 0.7, clockLike[1], 0.17, clockLike[0], -0.5, 1.13, 0.15); b.box(0.12, 0.16, 0.02, '#c9b27a', 0.2, 1.13, 0.12, { turn: [-0.15, 0, 0] });
   // the crack, low down on the right
   const x = 0.6, open = far === 'done' || far === 'emptied';

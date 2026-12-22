@@ -31,7 +31,7 @@ export class AtTheSafe {
   draw() {
     const { room, state } = this.game.session, n = numbersIn(this.dial), cells = [0, 1, 2].map((i) => `<span class="${i === n.length - 1 ? 'now' : ''}">${n[i] ?? ''}</span>`);
     this.el.className = 'open';
-    this.el.innerHTML = `<div class="guide"><h2>Miss Cope's safe</h2>Turn to the first number. Turn back the other way to drop it and go to the second. Back again for the third. Then pull.<br><br><kbd>←</kbd> <kbd>→</kbd> or drag the dial</div>
+    this.el.innerHTML = `<div class="guide"><h2>Lock 2 of 3</h2>Turn to the first number. Turn back to drop it, and on to the second. Back again for the third. Then pull.<br><br><kbd>←</kbd> <kbd>→</kbd> or drag the dial</div>
       <div class="side"><div class="card"><h3>In the lock</h3><div class="trio">${cells.join('')}</div></div><div class="card"><h3>What the ${{ clock: 'clock', window: 'bill', bracket: 'soot' }[room.teller]} says</h3><div class="trio">${(state.read.code ? room.code : ['?', '?', '?']).map((x) => `<span>${x}</span>`).join('')}</div></div><button class="act">Pull the lever</button><button class="back">Step back (Esc)</button></div>`;
     this.el.querySelector('.act').onclick = () => this.pull(); this.el.querySelector('.back').onclick = () => this.game.stepBack();
   }
